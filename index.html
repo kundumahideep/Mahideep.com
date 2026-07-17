@@ -516,6 +516,13 @@
     color:var(--dark-faint);
     margin-top:4px;
   }
+  .form-status[hidden]{display:none;}
+  .form-status.error[data-fs-error]:not([hidden]){
+    display:block;
+    font-size:0.76rem;
+    margin-top:4px;
+    min-height:0;
+  }
   .form-status{
     font-family:'JetBrains Mono', monospace;
     font-size:0.8rem;
@@ -807,18 +814,22 @@
         <form class="contact-form" id="contactForm">
           <div class="field">
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required>
+            <input type="text" id="name" name="name" data-fs-field placeholder="Your name" required>
+            <span data-fs-error="name" class="form-status error"></span>
           </div>
           <div class="field">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <input type="email" id="email" name="email" data-fs-field placeholder="you@example.com" required>
+            <span data-fs-error="email" class="form-status error"></span>
           </div>
           <div class="field">
             <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="What would you like to discuss?" required></textarea>
+            <textarea id="message" name="message" data-fs-field placeholder="What would you like to discuss?" required></textarea>
+            <span data-fs-error="message" class="form-status error"></span>
           </div>
-          <button type="submit" class="submit-btn">Send Message</button>
-          <div class="form-status" id="formStatus"></div>
+          <button type="submit" class="submit-btn" data-fs-submit-btn>Send Message</button>
+          <div data-fs-success class="form-status success" hidden>Message sent — thank you. I'll get back to you soon.</div>
+          <div data-fs-error class="form-status error" hidden>Something went wrong. Please email contact@mahideep.com directly.</div>
           <div class="form-note">Sends directly to contact@mahideep.com via Formspree.</div>
         </form>
       </div>
@@ -837,42 +848,11 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // ---- Contact form submission via Formspree ----
-  // 1. Create a free account at https://formspree.io
-  // 2. Create a new form with the recipient email: contact@mahideep.com
-  // 3. Replace YOUR_FORM_ID below with the ID Formspree gives you
-  const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnjepbje";
-
-  const form = document.getElementById('contactForm');
-  const status = document.getElementById('formStatus');
-
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    status.textContent = 'Sending…';
-    status.className = 'form-status';
-
-    const data = new FormData(form);
-
-    try{
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if(response.ok){
-        status.textContent = 'Message sent — thank you. I\'ll get back to you soon.';
-        status.className = 'form-status success';
-        form.reset();
-      } else {
-        throw new Error('Form submission failed');
-      }
-    } catch(err){
-      status.textContent = 'Something went wrong. Please email contact@mahideep.com directly.';
-      status.className = 'form-status error';
-    }
-  });
+  // ---- Contact form submission via Formspree (official AJAX library) ----
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contactForm', formId: 'mnjepbje' });
 </script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 
 </body>
 </html>
