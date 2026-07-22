@@ -177,6 +177,41 @@
     padding:96px 0 64px;
     border-bottom:1px solid var(--line);
   }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero-photo{
+    position:relative;
+    justify-self:end;
+    width:100%;
+    max-width:320px;
+  }
+  .hero-photo::before{
+    content:'';
+    position:absolute;
+    top:16px;
+    left:16px;
+    right:-16px;
+    bottom:-16px;
+    border:1px solid var(--rust);
+    z-index:0;
+  }
+  .hero-photo img{
+    position:relative;
+    z-index:1;
+    display:block;
+    width:100%;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    border:1px solid var(--ink);
+  }
+  @media (max-width:800px){
+    .hero-grid{grid-template-columns:1fr; gap:36px;}
+    .hero-photo{justify-self:center; max-width:220px; order:-1;}
+  }
   .eyebrow{
     display:inline-block;
     font-family:'JetBrains Mono', monospace;
@@ -210,7 +245,7 @@
     display:flex;
     gap:16px;
     flex-wrap:wrap;
-    margin-bottom:64px;
+    margin-bottom:0;
   }
   .btn{
     display:inline-flex;
@@ -335,68 +370,106 @@
   }
   .about-text p + p{margin-top:18px;}
 
-  /* ---------- EXPERIENCE ---------- */
-  .timeline{
+  /* ---------- EXPERIENCE / ROADMAP ---------- */
+  .roadmap{
     position:relative;
-    border-left:1px solid var(--line);
-    padding-left:36px;
+    max-width:720px;
   }
-  .role-block{
-    position:relative;
-    padding-bottom:52px;
-  }
-  .role-block:last-child{padding-bottom:0;}
-  .role-block::before{
-    content:'';
+  .road-line{
     position:absolute;
-    left:-41px;
+    left:14px;
     top:6px;
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    background:var(--rust);
-    border:2px solid var(--paper);
+    bottom:34px;
+    width:2px;
+    background-image:repeating-linear-gradient(
+      to bottom,
+      var(--ink) 0, var(--ink) 8px,
+      transparent 8px, transparent 16px
+    );
   }
-  .role-dates{
-    font-family:'JetBrains Mono', monospace;
-    font-size:0.78rem;
+  .road-stop{
+    position:relative;
+    padding-left:56px;
+    padding-bottom:44px;
+  }
+  .road-stop:last-child{padding-bottom:0;}
+  .road-marker{
+    position:absolute;
+    left:0;
+    top:0;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.8rem;
+    font-weight:600;
+    color:var(--ink);
+    z-index:1;
+  }
+  .road-stop.current .road-marker{
+    background:var(--rust);
+    border-color:var(--rust);
+    color:var(--paper);
+    font-size:1.1rem;
+  }
+  .road-year{
+    display:block;
+    font-size:0.76rem;
+    color:var(--ink-faint);
+    margin-bottom:6px;
+  }
+  .road-tag{
+    display:inline-block;
+    margin-left:8px;
+    color:var(--rust);
     text-transform:uppercase;
     letter-spacing:0.05em;
-    color:var(--ink-faint);
+  }
+  .road-stop h3{
+    font-size:1.2rem;
+    font-weight:600;
     margin-bottom:8px;
   }
-  .role-title{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size:1.3rem;
-    margin-bottom:2px;
-  }
-  .role-company{
-    font-size:0.95rem;
+  .road-stop p{
     color:var(--ink-soft);
-    margin-bottom:16px;
-  }
-  .role-bullets{
+    font-size:1rem;
     margin:0;
-    padding-left:20px;
-    color:var(--ink-soft);
-    max-width:680px;
   }
-  .role-bullets li{margin-bottom:8px;}
-  .role-bullets li:last-child{margin-bottom:0;}
+  @media (max-width:600px){
+    .road-line{left:12px;}
+    .road-marker{width:26px; height:26px; font-size:0.72rem;}
+    .road-stop{padding-left:46px; padding-bottom:36px;}
+  }
 
   /* ---------- SKILLS ---------- */
   .skills-grid{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
-    gap:40px;
+    gap:24px;
+  }
+  .skill-group{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-top:3px solid var(--rust);
+    padding:28px 26px;
+  }
+  .skill-group:nth-child(2){border-top-color:var(--teal);}
+  .skill-group:nth-child(3){border-top-color:var(--ink);}
+  .skill-index{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--ink-faint);
+    margin-bottom:12px;
   }
   .skill-group h3{
-    font-size:1.05rem;
+    font-size:1.1rem;
     font-weight:600;
-    margin-bottom:16px;
-    padding-bottom:10px;
-    border-bottom:1px solid var(--ink);
+    margin-bottom:18px;
   }
   .tag-list{
     display:flex;
@@ -405,37 +478,63 @@
   }
   .tag{
     font-family:'JetBrains Mono', monospace;
-    font-size:0.76rem;
-    padding:6px 10px;
+    font-size:0.74rem;
+    padding:7px 14px;
+    border-radius:999px;
     border:1px solid var(--line);
     color:var(--ink-soft);
     background:var(--paper);
+    transition:background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .tag:hover{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
   }
   @media (max-width:800px){
-    .skills-grid{grid-template-columns:1fr; gap:36px;}
+    .skills-grid{grid-template-columns:1fr; gap:20px;}
   }
 
   /* ---------- CERTS ---------- */
-  .cert-list{
-    list-style:none;
-    margin:0;
-    padding:0;
-    max-width:640px;
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+    max-width:900px;
   }
-  .cert-list li{
+  .cert-card{
+    border:1px dashed var(--ink-faint);
+    background:var(--paper-2);
+    padding:26px 22px;
+  }
+  .cert-badge{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:var(--ink);
+    color:var(--paper);
     display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    padding:16px 0;
-    border-bottom:1px solid var(--line);
-    font-size:1rem;
+    align-items:center;
+    justify-content:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    margin-bottom:16px;
   }
-  .cert-list li:first-child{border-top:1px solid var(--line);}
+  .cert-card h3{
+    font-size:1.02rem;
+    font-weight:600;
+    line-height:1.35;
+    margin-bottom:8px;
+  }
   .cert-source{
     font-family:'JetBrains Mono', monospace;
-    font-size:0.76rem;
+    font-size:0.74rem;
     color:var(--ink-faint);
     text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  @media (max-width:800px){
+    .cert-grid{grid-template-columns:1fr; gap:16px;}
   }
 
   /* ---------- CONTACT (dark) ---------- */
@@ -634,14 +733,19 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Digital Marketing Strategist &amp; Media Planner</span>
-      <h1>Mahideep Singh<br>Kundu</h1>
-      <p class="role">I don't think media, growth, and product are separate jobs. They're one problem, viewed from different angles.</p>
-      <p class="lede">Over 8+ years I've planned integrated media, built growth loops and GTM strategy, and advised senior stakeholders — moving wherever the actual problem lives, not just where a job title points.</p>
-      <div class="hero-ctas">
-        <a href="#experience" class="btn btn-primary">View Experience</a>
-        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Digital Marketing Strategist &amp; Media Planner</span>
+        <h1>Mahideep Singh<br>Kundu</h1>
+        <p class="role">Media, growth, and product may wear different titles, but they're all driven by the same mindset: understanding users and creating value.</p>
+        <p class="lede">Over 8+ years, my work has centred on delivering measurable business growth by planning media with P&amp;L accountability, developing durable growth engines beyond short-term wins, and collaborating with product and GTM teams to influence strategic decisions from the outset.</p>
+        <div class="hero-ctas">
+          <a href="#experience" class="btn btn-primary">View Experience</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="mahideep-portrait.png" alt="Mahideep Singh Kundu">
       </div>
     </div>
   </section>
@@ -729,57 +833,40 @@
   <section class="block" id="experience">
     <div class="wrap">
       <div class="section-head">
-        <h2>Experience</h2>
-        <span class="section-tag">2016 — Present</span>
+        <h2>The Path Here</h2>
+        <span class="section-tag">Journey</span>
       </div>
 
-      <div class="timeline">
+      <div class="roadmap">
+        <div class="road-line"></div>
 
-        <div class="role-block">
-          <div class="role-dates">May 2025 — Present · Gurugram, India</div>
-          <div class="role-title">Manager, Media</div>
-          <div class="role-company">ARM Worldwide · BFSI, consumer electronics &amp; appliances, and industrial &amp; electrical brands</div>
-          <ul class="role-bullets">
-            <li>Act as a trusted marketing strategist and advisor to clients across sectors, translating cross-platform performance data into strategic business recommendations for senior stakeholders.</li>
-            <li>Own integrated media strategy and planning across 6+ client accounts, advising on channel mix and budget allocation across Google, Meta, LinkedIn, programmatic, OTT, and marketplace platforms.</li>
-            <li>Design experimentation-led media frameworks and share best practices as scalable playbooks adopted across the client portfolio.</li>
-            <li>Partner with Google and Meta platform teams to test emerging ad formats and AI-driven targeting capabilities.</li>
-          </ul>
+        <div class="road-stop">
+          <div class="road-marker mono">1</div>
+          <span class="road-year mono">2016–2018</span>
+          <h3>Genpact</h3>
+          <p>I didn't start in marketing. I was in operations, running high-volume workflows and getting recognised for process improvement. It's an unglamorous place to start, but it left me with something I still lean on — a respect for systems and discipline that most "creative" marketing advice skips over.</p>
         </div>
 
-        <div class="role-block">
-          <div class="role-dates">Sep 2021 — Mar 2025 · Gurgaon, India</div>
-          <div class="role-title">Marketing Manager</div>
-          <div class="role-company">RealBetter (Presidea Tech Pvt. Ltd.)</div>
-          <ul class="role-bullets">
-            <li>Owned end-to-end growth and marketing strategy for a broker-first real estate platform, functioning as a hybrid Growth &amp; Product Marketing Manager.</li>
-            <li>Led cross-channel paid acquisition across Google, Meta, and LinkedIn, driving 3X revenue growth while reducing CAC by 35%.</li>
-            <li>Spearheaded GTM strategy for the company's mobile app, achieving 10K+ installs with 68% retention improvement.</li>
-            <li>Designed a multi-touch attribution model integrating GA4, paid platforms, and CRM data to improve marketing spend efficiency.</li>
-          </ul>
+        <div class="road-stop">
+          <div class="road-marker mono">2</div>
+          <span class="road-year mono">2018–2021</span>
+          <h3>Digiperform</h3>
+          <p>From there I moved into training, designing performance marketing and growth programs for over 100 professionals. Teaching something forces you to actually understand it. I spent those years turning gut instinct into repeatable frameworks — funnel design, CAC optimisation, attribution — the kind of thinking that's stayed with me since.</p>
         </div>
 
-        <div class="role-block">
-          <div class="role-dates">Aug 2018 — Sep 2021 · Gurgaon, India</div>
-          <div class="role-title">Digital Marketing Trainer</div>
-          <div class="role-company">Digiperform</div>
-          <ul class="role-bullets">
-            <li>Designed and delivered advanced training programs on performance marketing, growth strategy, and experimentation, adopted by 100+ marketing professionals.</li>
-            <li>Mentored professionals on funnel design, CAC optimisation, attribution modelling, and data-driven decision making.</li>
-            <li>Led real-world campaign simulations bridging strategic frameworks with measurable results.</li>
-          </ul>
+        <div class="road-stop">
+          <div class="road-marker mono">3</div>
+          <span class="road-year mono">2021–2025</span>
+          <h3>RealBetter</h3>
+          <p>That thinking got tested for real at this broker-first real estate platform, where I ran growth and product marketing as one job, not two. I led paid acquisition that tripled revenue while cutting acquisition cost by over a third, rebuilt funnels that lifted qualified leads by 150%, and shaped the GTM strategy and onboarding experience for the company's mobile app — work that pushed retention up by two-thirds.</p>
         </div>
 
-        <div class="role-block">
-          <div class="role-dates">Sep 2016 — Aug 2018 · Gurgaon, India</div>
-          <div class="role-title">Process Associate</div>
-          <div class="role-company">Genpact</div>
-          <ul class="role-bullets">
-            <li>Managed high-volume operational workflows with strong SLA adherence and issue resolution.</li>
-            <li>Awarded Exceeding Excellence (EE) for process improvement and quality outcomes.</li>
-          </ul>
+        <div class="road-stop current">
+          <div class="road-marker mono">•</div>
+          <span class="road-year mono">2025–Present <span class="road-tag">Currently</span></span>
+          <h3>ARM Worldwide</h3>
+          <p>Today, I sit on the strategy side — advising clients across BFSI, consumer electronics, and industrial sectors on integrated media planning, channel mix, and measurement, and building the playbooks other teams on the account end up reusing.</p>
         </div>
-
       </div>
     </div>
   </section>
@@ -793,6 +880,7 @@
       </div>
       <div class="skills-grid">
         <div class="skill-group">
+          <span class="skill-index">01</span>
           <h3>Strategy &amp; Planning</h3>
           <div class="tag-list">
             <span class="tag">Integrated Media Strategy</span>
@@ -803,6 +891,7 @@
           </div>
         </div>
         <div class="skill-group">
+          <span class="skill-index">02</span>
           <h3>Growth, Product &amp; Advisory</h3>
           <div class="tag-list">
             <span class="tag">Growth Marketing</span>
@@ -815,6 +904,7 @@
           </div>
         </div>
         <div class="skill-group">
+          <span class="skill-index">03</span>
           <h3>Platforms &amp; Tools</h3>
           <div class="tag-list">
             <span class="tag">Google Ads (Search, Display, Video, PMax)</span>
@@ -843,11 +933,23 @@
         <h2>Certifications</h2>
         <span class="section-tag">Credentials</span>
       </div>
-      <ul class="cert-list">
-        <li><span>Google AI Professional Certificate</span> <span class="cert-source">Google</span></li>
-        <li><span>Google Ads Certified — Search, Display, Video</span> <span class="cert-source">Google</span></li>
-        <li><span>Marketing Analytics</span> <span class="cert-source">University of Virginia · Coursera</span></li>
-      </ul>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-badge">✓</div>
+          <h3>Google AI Professional Certificate</h3>
+          <span class="cert-source">Google</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">✓</div>
+          <h3>Google Ads Certified — Search, Display, Video</h3>
+          <span class="cert-source">Google</span>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">✓</div>
+          <h3>Marketing Analytics</h3>
+          <span class="cert-source">University of Virginia · Coursera</span>
+        </div>
+      </div>
     </div>
   </section>
 
